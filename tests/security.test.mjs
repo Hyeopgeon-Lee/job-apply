@@ -132,7 +132,8 @@ test('removed session API, URL validation, locking and report dependencies remai
   assert.match(code,/getScriptLock/);
   assert.match(code,/normalizeComparableUrl_\(app.job_url\)/);
   const report=readFileSync(new URL('../apps-script/DailyReport.gs',import.meta.url),'utf8');
-  for(const fn of ['getStudents_','getApplications_','getSettings_','sheet_','weekRange_']) assert.ok(report.includes(fn));
+  assert.doesNotMatch(report,/MailApp|GmailApp|newTrigger\(/);
+  assert.match(report,/function sendDailyJobReport\(\)/);
 });
 
 test('actual create uses authenticated owner, rejects duplicate URL, and keeps applied-date counts',()=>{
